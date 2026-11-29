@@ -33,7 +33,7 @@
 :root{ --hb-ink:#33251E; --hb-gold-dp:#9B7A56; --hb-gold-lt:#E7CE93; --hb-navy:#0A1D37; --hb-gold:#B8977E; --hb-bg-gray:#eeeef1; --hb-line-blue:#1b4b9b; --pc-max-width:480px; --naver-green:#03C75A; --kakao-yellow:#FEE500; }
 *{ box-sizing:border-box; -webkit-font-smoothing:antialiased; }
 body{ margin:0; font-family:'Pretendard',sans-serif; background-color:#dcdce2; min-height:100vh; }
-.main-wrapper{ width:100%; max-width:var(--pc-max-width); margin:0 auto; background-color:var(--hb-bg-gray); min-height:100vh; box-shadow:0 0 50px rgba(10,29,55,0.16); }
+.main-wrapper{ width:100%; max-width:var(--pc-max-width); margin:0 auto; background-color:var(--hb-bg-gray); min-height:100vh; box-shadow:0 0 50px rgba(10,29,55,0.16); box-sizing:border-box; padding-top:52px; }
 .hero-feed > img{ width:100%; height:auto; display:block; }
 /* 모델 사진 조정: 사진이 바뀌면 아래 3개 변수만 손보면 됩니다.
    --model-left 가로 위치, --model-top 세로 위치, --model-w 크기.
@@ -102,18 +102,7 @@ body{ margin:0; font-family:'Pretendard',sans-serif; background-color:#dcdce2; m
 .ev-block.lead .mag-benefit{ font-size:6.04cqw; }
 .mag-note{ margin-top:2.71cqw; padding-top:2.71cqw; border-top:1px solid rgba(184,151,126,0.4); font-family:'Pretendard',sans-serif; font-size:3.13cqw; font-weight:700; color:#12224a; letter-spacing:-0.02em; text-align:center; }
 .mag-note b{ color:var(--hb-gold-dp); }
-/* ── 선착순 이벤트 : 히어로 카운트다운 / 한정 배지 ───────────── */
-.hb-cd{ display:inline-flex; align-items:center; gap:1.1cqw;
-  font-family:'Pretendard',sans-serif; font-style:normal; font-weight:700;
-  font-size:2.75cqw; letter-spacing:0; text-transform:none; text-shadow:none;
-  color:#F6EBD2; background:rgba(10,29,55,0.9);
-  border:1px solid rgba(201,169,134,0.6); border-radius:999px;
-  padding:0.55cqw 2.2cqw; white-space:nowrap; }
-/* 카운트다운 칩이 줄을 마감하므로 장식 마름모는 숨긴다 */
-.mag-eyebrow:has(.hb-cd)::after{ content:none; }
-.hb-cd .lb{ color:#C9A986; font-weight:600; font-size:0.88em; letter-spacing:0.02em; }
-.hb-cd b{ font-weight:800; font-variant-numeric:tabular-nums;
-  font-feature-settings:"tnum"; letter-spacing:0.01em; }
+/* ── 선착순 이벤트 : 한정 배지 ───────────────────────────────── */
 .ev-badge{ flex:none; font-family:'Pretendard',sans-serif; font-size:2.45cqw;
   font-weight:800; letter-spacing:-0.01em; line-height:1.5; color:#0A1D37;
   background:linear-gradient(135deg,#F6EBD2 0%,#C9A986 100%);
@@ -481,6 +470,30 @@ footer,footer span,footer div{ color:#c9bfae !important; text-decoration:none !i
 .hb-footerLogo{ height:clamp(72px,12vw,140px); width:auto; margin-bottom:clamp(28px,4vw,40px); filter:brightness(0) invert(1); opacity:0.92; }
 .biz-item{ border-bottom:1px solid rgba(184,151,126,0.3); padding-bottom:clamp(16px,2.4vw,20px); margin-bottom:clamp(16px,2.4vw,20px); color:#c9bfae; }
 .ft-strong{ font-family:'Paperlogy','Pretendard',sans-serif; font-size:clamp(15px,2vw,20px); font-weight:400; color:#F5EFE4 !important; display:block; margin-bottom:6px; letter-spacing:-0.3px; }
+/* ── 상단 고정 CTA바 (마감 카운트다운 + 신청 버튼) ───────────── */
+.hb-topbar{ position:fixed; top:0; left:50%; transform:translateX(-50%);
+  width:100%; max-width:var(--pc-max-width); height:52px; box-sizing:border-box;
+  display:flex; align-items:center; justify-content:space-between; gap:10px;
+  padding:0 12px 0 14px;
+  background:linear-gradient(90deg,#0A1D37 0%,#16305a 100%);
+  border-bottom:1px solid rgba(201,169,134,0.45);
+  box-shadow:0 4px 18px rgba(10,29,55,0.3); z-index:1200; }
+.hb-tb-l{ display:flex; align-items:baseline; gap:7px; min-width:0; }
+.hb-tb-lb{ font-size:12px; font-weight:600; color:#C9A986;
+  letter-spacing:-0.2px; white-space:nowrap; }
+.hb-tb-cd{ font-size:17px; font-weight:800; color:#F6EBD2; white-space:nowrap;
+  font-variant-numeric:tabular-nums; font-feature-settings:"tnum"; }
+.hb-tb-btn{ flex:none; border:0; cursor:pointer; border-radius:999px;
+  padding:9px 16px; font-family:'Pretendard',sans-serif; font-size:13.5px;
+  font-weight:800; letter-spacing:-0.3px; color:#0A1D37;
+  background:linear-gradient(135deg,#F6EBD2 0%,#C9A986 100%);
+  box-shadow:0 2px 10px rgba(0,0,0,0.3);
+  transition:transform .12s ease, filter .12s ease; }
+.hb-tb-btn:active{ transform:translateY(1px) scale(0.985); }
+@media (max-width:360px){
+  .hb-tb-lb{ font-size:11px; } .hb-tb-cd{ font-size:15.5px; }
+  .hb-tb-btn{ padding:8px 13px; font-size:12.5px; }
+}
 .fixed-cta{ position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:var(--pc-max-width); background:#fff; display:flex; padding:15px 15px calc(15px + env(safe-area-inset-bottom,0px)); gap:12px; box-shadow:0 -5px 25px rgba(0,0,0,0.15); z-index:1000; }
 .cta-btn{ flex:1; min-height:74px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; border-radius:14px; text-decoration:none; border:none; cursor:pointer; transition:transform .12s ease, filter .12s ease; }
         .cta-btn:active{ transform:translateY(1px) scale(0.985); }
@@ -843,7 +856,7 @@ footer,footer span,footer div{ color:#c9bfae !important; text-decoration:none !i
             <img class="mag-mast-logo" src="assets/logo.png" alt="한빔한복 HANBEAM HANBOK" style="width: 202px; height: 56px">
           </div>
           <div class="mag-cover">
-            <span class="mag-eyebrow">이달의 특별 혜택<span class="hb-cd"><span class="lb">마감까지</span><b id="hbCountdown">D-0  00:00:00</b></span></span>
+            <span class="mag-eyebrow">이달의 특별 혜택</span>
             <div class="mag-title"><span class="lead">부모님이</span>가장&nbsp;<span class="g">빛나는</span>&nbsp;날</div>
             <p class="mag-sub">한복투어 후 <b>혼주한복 최고의 1순위 선택!</b></p>
             <div class="mag-lines">
@@ -983,7 +996,7 @@ footer,footer span,footer div{ color:#c9bfae !important; text-decoration:none !i
 
     <section id="evFormSec" class="event-form-sec">
       <div class="form-inner">
-        <h3 id="evFormTitle" style="font-size:2rem; color:#0A1D37; margin-bottom:10px; font-weight:800;">선착순 이벤트 신청하기</h3>
+        <h3 id="evFormTitle" style="font-size:2rem; color:#0A1D37; margin-bottom:10px; font-weight:800;">추가금액NO! 선착순이벤트!</h3>
         <p id="evFormDesc" style="font-size:1rem; color:#666; margin-bottom:20px;">선착순 100팀 한정 혜택입니다. 한복 계약 시 사용 가능합니다.</p>
         <h3 id="evDeadline" style="font-size:1rem; color:#1b2129; margin-bottom:10px;">신청 마감: 2026년 12월 31일</h3>
         <span id="evPrizeText" class="prize-res-text"></span>
@@ -1013,6 +1026,14 @@ footer,footer span,footer div{ color:#c9bfae !important; text-decoration:none !i
       </div>
       <div style="color:#666; margin-top:20px;">ⓒ Hanbeam Hanbok</div>
     </footer>
+  </div>
+
+  <div class="hb-topbar">
+    <div class="hb-tb-l">
+      <span class="hb-tb-lb">선착순 마감</span>
+      <span class="hb-tb-cd" id="hbCountdown">D-0 · 00:00:00</span>
+    </div>
+    <button type="button" class="hb-tb-btn" id="hbTopCta">신청하기</button>
   </div>
 
   <div class="fixed-cta">

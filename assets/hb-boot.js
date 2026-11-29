@@ -345,6 +345,19 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
     var sm=document.getElementById('selectModal');
     if(sm){ sm.addEventListener('click',closeModal); var mc=sm.querySelector('.modal-content'); if(mc)mc.addEventListener('click',function(e){e.stopPropagation();}); var cl=sm.querySelector('.modal-close'); if(cl)cl.addEventListener('click',closeModal); }
     var evb=q('.ev-btn'); if(evb) evb.addEventListener('click',submitEvData);
+    /* 상단 고정바의 신청 버튼 — 폼이 열려 있으면 폼으로, 룰렛 모드면 룰렛을 연다 */
+    var tcta=document.getElementById('hbTopCta');
+    if(tcta) tcta.addEventListener('click',function(){
+      var fsec=document.getElementById('evFormSec');
+      if(fsec && getComputedStyle(fsec).display!=='none'){
+        window.scrollTo({top:fsec.getBoundingClientRect().top+window.scrollY-62,behavior:'smooth'});
+        var nm=document.getElementById('evName'); if(nm) setTimeout(function(){ try{nm.focus({preventScroll:true});}catch(e){} },500);
+        return;
+      }
+      if(ROULETTE_ENABLED){ openRoulette(); return; }
+      var ml=document.querySelector('.mag-lines');
+      if(ml) window.scrollTo({top:ml.getBoundingClientRect().top+window.scrollY-62,behavior:'smooth'});
+    });
     var ph=document.getElementById('evPhone'); if(ph) ph.addEventListener('input',function(e){var v=e.target.value.replace(/[^0-9]/g,''); if(v.length>11)v=v.substring(0,11); if(v.length<4)e.target.value=v; else if(v.length<8)e.target.value=v.substr(0,3)+'-'+v.substr(3); else e.target.value=v.substr(0,3)+'-'+v.substr(3,4)+'-'+v.substr(7);});
     try{ var _wp=localStorage.getItem('hbWonPrize'); if(_wp){ evResult=_wp; window.evResult=_wp; var _pt=document.getElementById('evPrizeText'); if(_pt) _pt.innerText="당첨 혜택 : "+_wp; var _fs=document.getElementById('evFormSec'); if(_fs) _fs.style.display='block'; var _wd=parseInt(localStorage.getItem('hbWonDate')||'0',10); var _dl=document.getElementById('evDeadline'); if(_dl&&_wd) _dl.innerText=fmtDeadline(_wd); setWinCopy(); } }catch(e){}
     if(!ROULETTE_ENABLED){ openEventFormDirect(); return; }
