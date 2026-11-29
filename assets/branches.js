@@ -44,7 +44,7 @@ window.HB_BRANCHES = {
 window.HB_BENEFITS_DATA = {
   _default: { events:[
     { label:"웨딩촬영용 한복 대여", before:"20만원", hot:"11만원", tail:"" },
-    { label:"최고급 혼주한복", hot:"라벨 업그레이드 or 룰렛상품권", tail:"" },
+    { label:"최고급 혼주한복", hot:"라벨 업그레이드", tail:"" },
     { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"" },
   /* 진주 */
