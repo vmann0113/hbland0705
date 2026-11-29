@@ -197,6 +197,13 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
     var lbl=document.querySelector('.spin-button-label'); if(lbl) lbl.textContent='한 번 더';
     var hint=document.querySelector('.roulette-hint span'); if(hint) hint.textContent='마지막 찬스 — 큰 선물이 기다려요!';
   }
+  /* 폼 문구를 당첨 모드로 전환. 기본 HTML 문구는 선착순이므로
+     룰렛을 다시 켜도 이 함수가 돌면 예전 문구가 복원된다. */
+  function setWinCopy(){
+    var t=document.getElementById('evFormTitle'); if(t) t.innerText='🎊 당첨을 축하드립니다!';
+    var d=document.getElementById('evFormDesc'); if(d) d.innerText='당첨금/사은품은 한복 계약 시 사용 가능합니다.';
+    var b=document.querySelector('#evFormSec .ev-btn'); if(b && !b.disabled) b.innerText='혜택 받기';
+  }
   function showResult(prizeName){
     var o=document.getElementById('roulette-overlay'); if(o)o.classList.add('is-result');
     var box=document.getElementById('roulette-result');
@@ -209,6 +216,7 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
       evResult = prizeName; window.evResult = prizeName;
       try{localStorage.setItem('hbWonPrize',prizeName);var _now=Date.now();localStorage.setItem('hbWonDate',String(_now));var _dl=document.getElementById('evDeadline');if(_dl)_dl.innerText=fmtDeadline(_now);}catch(e){}
       var pt=document.getElementById('evPrizeText'); if(pt) pt.innerText="당첨 혜택 : "+prizeName;
+      setWinCopy();
       var fs=document.getElementById('evFormSec'); if(fs){ fs.style.display='block'; }
       setTimeout(function(){ if(fs){ var top=fs.getBoundingClientRect().top+window.scrollY-20; window.scrollTo({top:top,behavior:'smooth'}); } },350);
     },2800);
@@ -248,7 +256,7 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
       var opened=false;
       function go(){ if(opened) return; opened=true;
         var m=window.__hbSettings;
-        if(m && m.roulette && m.roulette[HB_BRANCH]===false) return;   /* 관리자가 끈 지점 */
+        if(m && m.roulette && m.roulette[HB_BRANCH]===false){ openEventFormDirect(); return; }   /* 관리자가 끈 지점 → 선착순 모드 */
         openRoulette(); }
       var t=setTimeout(go, 1500);               /* 응답이 늦으면 기본 노출 */
       (window.__hbSettingsP||Promise.resolve()).then(function(){ clearTimeout(t); go(); });
@@ -262,7 +270,8 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
     var cls='ev-block'+(ev.before?' tight lead':(hasBig?' tight':''));
     var hotHtml='<span class="hot">'+_bigWrap(ev.hot||'')+'</span>';
     var benefit=ev.before ? '<s>'+_escH(ev.before)+'</s> → '+hotHtml+_escH(ev.tail||'') : hotHtml+_escH(ev.tail||'');
-    return '<div class="'+cls+'"><div class="ev-head"><span class="ev-tag">이벤트 <span class="rn">'+rn+'</span></span><span class="ev-line"></span></div>'
+    var badge = ev.badge ? '<span class="ev-badge">'+_escH(ev.badge)+'</span>' : '';
+    return '<div class="'+cls+'"><div class="ev-head"><span class="ev-tag">이벤트 <span class="rn">'+rn+'</span></span>'+badge+'<span class="ev-line"></span></div>'
       +'<div class="mag-label">'+_escH(ev.label||'')+'</div>'
       +'<div class="mag-benefit">'+benefit+'</div>'
       +(ev.note ? '<div class="mag-note">'+ev.note+'</div>' : '')
@@ -305,7 +314,7 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
       if(biz[0]) biz[0].innerHTML=_bizHTML(0);
       if(biz[1]){ if(_names[1]){ biz[1].style.display=''; biz[1].innerHTML=_bizHTML(1); } else { biz[1].style.display='none'; } }
       var bsel=document.getElementById('evBranch');
-      if(bsel){ bsel.innerHTML=''; (cfg.dual||[cfg.name]).forEach(function(nm){ var o=document.createElement('option'); o.value=nm; o.text='당첨지급지점: '+nm; bsel.appendChild(o); }); }
+      if(bsel){ bsel.innerHTML=''; (cfg.dual||[cfg.name]).forEach(function(nm){ var o=document.createElement('option'); o.value=nm; o.text='신청지점: '+nm; bsel.appendChild(o); }); }
       var mlines=document.querySelector('.mag-lines');
       if(mlines){ var _bd=_benefitsData(window.HB_BRANCH); var _bhtml=_bd?_buildBenefits(_bd):''; if(_bhtml) mlines.innerHTML=_bhtml; }
       try{ var _hero=document.querySelector('.hb-hero'), _n=mlines.querySelectorAll('.ev-block').length; if(_hero&&_n) _hero.setAttribute('data-ev', _n); }catch(e){}
@@ -314,10 +323,19 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
   window.hbSetBranch=function(c){ window.HB_BRANCH=c; applyBranch(); };
   function startCountdown(){
     var el=document.getElementById('hbCountdown'); if(!el) return;
-    var end=new Date(2026,6,31,23,59,59).getTime();
-    function tick(){ var d=end-Date.now(); if(d<=0){ el.textContent='이벤트 종료'; clearInterval(window._hbCd); return; } var days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000); el.textContent='마감 D-'+days+' · '+('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+s).slice(-2); }
+    var end=new Date(2026,11,31,23,59,59).getTime();   /* 2026-12-31 마감 */
+    function tick(){ var d=end-Date.now(); if(d<=0){ el.textContent='이벤트 종료'; clearInterval(window._hbCd); return; } var days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000); el.textContent='D-'+days+' · '+('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+s).slice(-2); }
     tick(); clearInterval(window._hbCd); window._hbCd=setInterval(tick,1000);
   }
+  /* 선착순 모드 — 룰렛이 꺼진 지점에서는 당첨 없이 바로 신청 폼을 연다.
+     이 분기가 없으면 룰렛을 끄는 순간 폼이 영영 열리지 않아 리드가 0건이 된다. */
+  var FCFS_LABEL = '선착순 이벤트';
+  function openEventFormDirect(){
+    if(!evResult){ evResult = FCFS_LABEL; window.evResult = FCFS_LABEL; }
+    var fs=document.getElementById('evFormSec');
+    if(fs) fs.style.display='block';
+  }
+
   function boot(){
     applyBranch();
     startCountdown();
@@ -328,8 +346,8 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
     if(sm){ sm.addEventListener('click',closeModal); var mc=sm.querySelector('.modal-content'); if(mc)mc.addEventListener('click',function(e){e.stopPropagation();}); var cl=sm.querySelector('.modal-close'); if(cl)cl.addEventListener('click',closeModal); }
     var evb=q('.ev-btn'); if(evb) evb.addEventListener('click',submitEvData);
     var ph=document.getElementById('evPhone'); if(ph) ph.addEventListener('input',function(e){var v=e.target.value.replace(/[^0-9]/g,''); if(v.length>11)v=v.substring(0,11); if(v.length<4)e.target.value=v; else if(v.length<8)e.target.value=v.substr(0,3)+'-'+v.substr(3); else e.target.value=v.substr(0,3)+'-'+v.substr(3,4)+'-'+v.substr(7);});
-    try{ var _wp=localStorage.getItem('hbWonPrize'); if(_wp){ evResult=_wp; window.evResult=_wp; var _pt=document.getElementById('evPrizeText'); if(_pt) _pt.innerText="당첨 혜택 : "+_wp; var _fs=document.getElementById('evFormSec'); if(_fs) _fs.style.display='block'; var _wd=parseInt(localStorage.getItem('hbWonDate')||'0',10); var _dl=document.getElementById('evDeadline'); if(_dl&&_wd) _dl.innerText=fmtDeadline(_wd); } }catch(e){}
-    if(!ROULETTE_ENABLED) return;
+    try{ var _wp=localStorage.getItem('hbWonPrize'); if(_wp){ evResult=_wp; window.evResult=_wp; var _pt=document.getElementById('evPrizeText'); if(_pt) _pt.innerText="당첨 혜택 : "+_wp; var _fs=document.getElementById('evFormSec'); if(_fs) _fs.style.display='block'; var _wd=parseInt(localStorage.getItem('hbWonDate')||'0',10); var _dl=document.getElementById('evDeadline'); if(_dl&&_wd) _dl.innerText=fmtDeadline(_wd); setWinCopy(); } }catch(e){}
+    if(!ROULETTE_ENABLED){ openEventFormDirect(); return; }
     var cc=document.getElementById('canvas-container'); if(cc) cc.addEventListener('click',spinRoulette);
     var sb=document.getElementById('spin-button'); if(sb) sb.addEventListener('click',function(e){e.stopPropagation();spinRoulette();});
     document.querySelectorAll('.roulette-close,.roulette-later').forEach(function(el){el.addEventListener('click',closeRoulette);});
