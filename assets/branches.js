@@ -58,23 +58,23 @@ window.HB_BENEFITS_DATA = {
     { label:"웨딩촬영용 한복 대여", before:"20만원", hot:"11만원", tail:"" },
     { label:"최고급 혼주한복 대여", before:"33만원", hot:"22만원", tail:"", badge:"선착순 100팀" }
   ], note:"원단·라벨·종류 상관없이 <b>추가금 NO!</b>" },
-  /* 부산·센텀 — 25만원 금액은 아래 그룹과 같고, 3번째만 아버님 예복이다 */
+  /* 부산·센텀 — 룰렛 지점. 선착순 배지를 붙이지 않는다 */
   bs: { events:[
     { label:"웨딩촬영용 한복 대여", before:"22만원", hot:"11만원", tail:"" },
-    { label:"최고급 혼주한복 대여", before:"44만원", hot:"25만원", tail:"", badge:"선착순 100팀", note:"원단·라벨·종류 상관없이 <b>추가금 NO!</b>" },
-    { label:"아버님 예복 대여", hot:"15만원", tail:"" }
+    { label:"남자 예복 대여", hot:"25만원", tail:"" },
+    { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
+  ], note:"" },
+  /* 울산 — 룰렛 지점 */
+  us: { events:[
+    { label:"웨딩촬영용 한복 대여", before:"22만원", hot:"11만원", tail:"" },
+    { label:"최고급 혼주한복 대여", hot:"룰렛상품권", tail:"" },
+    { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"" },
   /* ── 25만원 그룹 — 2026-12 메타광고 본문 기준(혼주 44만원 / 웨딩촬영 22만원).
         광고 대상 5개 지점. 실제 노출값은 Supabase branch_settings.benefits 가
         우선하며, 여기 값은 서버 조회 실패 시의 폴백이다. 둘을 함께 고칠 것. ── */
   /* 대구 */
   dg: { events:[
-    { label:"웨딩촬영용 한복 대여", before:"22만원", hot:"11만원", tail:"" },
-    { label:"최고급 혼주한복 대여", before:"44만원", hot:"25만원", tail:"", badge:"선착순 100팀", note:"원단·라벨·종류 상관없이 <b>추가금 NO!</b>" },
-    { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
-  ], note:"" },
-  /* 울산 */
-  us: { events:[
     { label:"웨딩촬영용 한복 대여", before:"22만원", hot:"11만원", tail:"" },
     { label:"최고급 혼주한복 대여", before:"44만원", hot:"25만원", tail:"", badge:"선착순 100팀", note:"원단·라벨·종류 상관없이 <b>추가금 NO!</b>" },
     { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }

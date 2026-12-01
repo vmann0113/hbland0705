@@ -339,6 +339,14 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
   function boot(){
     applyBranch();
     startCountdown();
+    /* 상단바 문구 — 룰렛 지점엔 "선착순"을 쓰면 안 된다.
+       설정이 오기 전에는 중립 문구("이벤트 마감")를 그대로 둔다. */
+    (window.__hbSettingsP||Promise.resolve()).then(function(){
+      var lb=document.getElementById('hbTbLabel'); if(!lb) return;
+      var m=window.__hbSettings;
+      var rouletteOn = ROULETTE_ENABLED && !(m && m.roulette && m.roulette[HB_BRANCH]===false);
+      lb.textContent = rouletteOn ? '이벤트 마감' : '선착순 마감';
+    });
     try{ if(window.HB_BRANCHES && _forcePick && !document.getElementById('hbPreviewPick')){ var sel=document.createElement('select'); sel.id='hbPreviewPick'; sel.title='미리보기 지점 선택'; sel.style.cssText='position:fixed;top:8px;left:8px;z-index:99999;padding:7px 10px;border-radius:8px;border:1px solid #B8977E;background:#0A1D37;color:#E7CE93;font-family:Pretendard,sans-serif;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.35);'; Object.keys(window.HB_BRANCHES).forEach(function(c){ var o=document.createElement('option'); o.value=c; o.text=window.HB_BRANCHES[c].name+' ('+c+')'; if(c===window.HB_BRANCH)o.selected=true; sel.appendChild(o); }); sel.addEventListener('change',function(){ window.hbSetBranch(sel.value); }); document.body.appendChild(sel); } }catch(e){}
     var q=function(s){return document.querySelector(s);};
     [['.btn-call','call'],['.btn-kakao','kakao'],['.btn-reserve','reserve']].forEach(function(p){var el=q(p[0]); if(el) el.addEventListener('click',function(){openModal(p[1]);});});
