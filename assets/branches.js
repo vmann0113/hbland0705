@@ -47,7 +47,7 @@ window.HB_BENEFITS_DATA = {
     { label:"최고급 혼주한복", hot:"라벨 업그레이드", tail:"" },
     { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"" },
-  /* 진주 — 무료 피팅 3회 는 진주에만 (창원·마산은 2개 유지) */
+  /* 진주 */
   jj: { events:[
     { label:"웨딩촬영용 한복 대여", before:"20만원", hot:"11만원", tail:"" },
     { label:"최고급 혼주한복 대여", before:"33만원", hot:"22만원", tail:"", badge:"선착순 100팀" },
@@ -56,7 +56,14 @@ window.HB_BENEFITS_DATA = {
   /* 창원/마산 — 진주와 동일 (공유 참조 대신 복제: 한쪽만 바꿔도 다른 쪽이 안 따라가게) */
   cm: { events:[
     { label:"웨딩촬영용 한복 대여", before:"20만원", hot:"11만원", tail:"" },
-    { label:"최고급 혼주한복 대여", before:"33만원", hot:"22만원", tail:"", badge:"선착순 100팀" }
+    { label:"최고급 혼주한복 대여", before:"33만원", hot:"22만원", tail:"", badge:"선착순 100팀" },
+    { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
+  ], note:"원단·라벨·종류 상관없이 <b>추가금 NO!</b>" },
+  /* 양산 — 창원·마산과 동일 (광고주 요청으로 3카드 통일) */
+  ys: { events:[
+    { label:"웨딩촬영용 한복 대여", before:"20만원", hot:"11만원", tail:"" },
+    { label:"최고급 혼주한복 대여", before:"33만원", hot:"22만원", tail:"", badge:"선착순 100팀" },
+    { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"원단·라벨·종류 상관없이 <b>추가금 NO!</b>" },
   /* 부산·센텀 — 룰렛 지점. 선착순 배지를 붙이지 않는다 */
   bs: { events:[
