@@ -323,13 +323,13 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
   window.hbSetBranch=function(c){ window.HB_BRANCH=c; applyBranch(); };
   function startCountdown(){
     var el=document.getElementById('hbCountdown'); if(!el) return;
-    var end=new Date(2026,11,31,23,59,59).getTime();   /* 2026-12-31 마감 */
+    var end=new Date(2027,0,31,23,59,59).getTime();   /* 2027-01-31 마감 */
     function tick(){ var d=end-Date.now(); if(d<=0){ el.textContent='이벤트 종료'; clearInterval(window._hbCd); return; } var days=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),s=Math.floor(d%60000/1000); el.textContent='D-'+days+' · '+('0'+h).slice(-2)+':'+('0'+m).slice(-2)+':'+('0'+s).slice(-2); }
     tick(); clearInterval(window._hbCd); window._hbCd=setInterval(tick,1000);
   }
   /* 선착순 모드 — 룰렛이 꺼진 지점에서는 당첨 없이 바로 신청 폼을 연다.
      이 분기가 없으면 룰렛을 끄는 순간 폼이 영영 열리지 않아 리드가 0건이 된다. */
-  var FCFS_LABEL = '선착순 이벤트';
+  var FCFS_LABEL = '이벤트 신청';
   function openEventFormDirect(){
     if(!evResult){ evResult = FCFS_LABEL; window.evResult = FCFS_LABEL; }
     var fs=document.getElementById('evFormSec');
@@ -339,14 +339,8 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
   function boot(){
     applyBranch();
     startCountdown();
-    /* 상단바 문구 — 룰렛 지점엔 "선착순"을 쓰면 안 된다.
-       설정이 오기 전에는 중립 문구("이벤트 마감")를 그대로 둔다. */
-    (window.__hbSettingsP||Promise.resolve()).then(function(){
-      var lb=document.getElementById('hbTbLabel'); if(!lb) return;
-      var m=window.__hbSettings;
-      var rouletteOn = ROULETTE_ENABLED && !(m && m.roulette && m.roulette[HB_BRANCH]===false);
-      lb.textContent = rouletteOn ? '이벤트 마감' : '선착순 마감';
-    });
+    /* 상단바 문구는 index.html 의 '이벤트 마감' 고정이다.
+       선착순 이벤트가 다시 생기면 여기서 __hbSettingsP 로 모드를 보고 갈라주면 된다. */
     try{ if(window.HB_BRANCHES && _forcePick && !document.getElementById('hbPreviewPick')){ var sel=document.createElement('select'); sel.id='hbPreviewPick'; sel.title='미리보기 지점 선택'; sel.style.cssText='position:fixed;top:8px;left:8px;z-index:99999;padding:7px 10px;border-radius:8px;border:1px solid #B8977E;background:#0A1D37;color:#E7CE93;font-family:Pretendard,sans-serif;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.35);'; Object.keys(window.HB_BRANCHES).forEach(function(c){ var o=document.createElement('option'); o.value=c; o.text=window.HB_BRANCHES[c].name+' ('+c+')'; if(c===window.HB_BRANCH)o.selected=true; sel.appendChild(o); }); sel.addEventListener('change',function(){ window.hbSetBranch(sel.value); }); document.body.appendChild(sel); } }catch(e){}
     var q=function(s){return document.querySelector(s);};
     [['.btn-call','call'],['.btn-kakao','kakao'],['.btn-reserve','reserve']].forEach(function(p){var el=q(p[0]); if(el) el.addEventListener('click',function(){openModal(p[1]);});});
