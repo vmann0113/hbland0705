@@ -56,7 +56,7 @@ window.HB_BRANCHES = {
    실제 노출값은 Supabase branch_settings.benefits 와 함께 고칠 것. ── */
 window.HB_BENEFITS_DATA = {
   _default: { events:[
-    { label:"웨딩촬영용 한복 대여", before:"20만원", hot:"11만원", tail:"" },
+    { label:"웨딩촬영용 한복 대여", before:"22만원", hot:"11만원", tail:"" },
     { label:"최고급 혼주한복 대여", hot:"룰렛 상품권 최대 10만원", tail:"", note:"5만원~10만원 중 당첨 · 10만원 상품권은 <b>정상가 33·44·55만원</b> 선택 시 사용 가능" },
     { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"" },
@@ -87,19 +87,19 @@ window.HB_BENEFITS_DATA = {
     { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"" },
   ys: { events:[
-    { label:"웨딩촬영용 한복 대여", before:"20만원", hot:"11만원", tail:"" },
+    { label:"웨딩촬영용 한복 대여", before:"22만원", hot:"11만원", tail:"" },
     { label:"최고급 혼주한복 대여", hot:"룰렛 상품권 최대 10만원", tail:"", note:"5만원~10만원 중 당첨 · 10만원 상품권은 <b>정상가 33·44·55만원</b> 선택 시 사용 가능" },
     { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"" },
   /* 창원 — 룰렛 + 3+1 */
   cm: { events:[
-    { label:"웨딩촬영용 한복 대여", before:"20만원", hot:"11만원", tail:"" },
+    { label:"웨딩촬영용 한복 대여", before:"22만원", hot:"11만원", tail:"" },
     { label:"최고급 혼주한복 대여", hot:"룰렛 상품권 최대 10만원", tail:"", note:"5만원~10만원 중 당첨 · 10만원 상품권은 <b>정상가 33·44·55만원</b> 선택 시 사용 가능<br>3명 계약 시 <b>1인 무료 대여</b>" },
     { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"" },
   /* ── 정액 지점 (룰렛 없음) ── */
   jj: { events:[
-    { label:"웨딩촬영용 한복 대여", before:"20만원", hot:"11만원", tail:"" },
+    { label:"웨딩촬영용 한복 대여", before:"22만원", hot:"11만원", tail:"" },
     { label:"최고급 혼주한복 대여", before:"33·44·55만원", hot:"25만원", tail:"" },
     { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"원단·라벨·종류 상관없이 <b>추가금 NO!</b>" },
@@ -109,7 +109,7 @@ window.HB_BENEFITS_DATA = {
     { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"원단·라벨·종류 상관없이 <b>추가금 NO!</b>" },
   ms: { events:[
-    { label:"웨딩촬영용 한복 대여", before:"20만원", hot:"11만원", tail:"" },
+    { label:"웨딩촬영용 한복 대여", before:"22만원", hot:"11만원", tail:"" },
     { label:"최고급 혼주한복 대여", before:"33·44·55만원", hot:"22만원", tail:"" },
     { label:"한복 대여", hot:"무료 피팅 3회", tail:" 서비스" }
   ], note:"원단·라벨·종류 상관없이 <b>추가금 NO!</b>" }
