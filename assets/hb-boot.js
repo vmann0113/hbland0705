@@ -203,7 +203,7 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
      룰렛을 다시 켜도 이 함수가 돌면 예전 문구가 복원된다. */
   function setWinCopy(){
     var t=document.getElementById('evFormTitle'); if(t) t.innerText='🎊 당첨을 축하드립니다!';
-    var d=document.getElementById('evFormDesc'); if(d) d.innerText='당첨금/사은품은 한복 계약 시 사용 가능합니다. 10만원 상품권은 정상가 33·44·55만원 상품 선택 시 사용 가능합니다.';
+    var d=document.getElementById('evFormDesc'); if(d) d.innerText='당첨금/사은품은 한복 계약 시 사용 가능합니다.';
     var b=document.querySelector('#evFormSec .ev-btn'); if(b && !b.disabled) b.innerText='혜택 받기';
   }
   function showResult(prizeName){
