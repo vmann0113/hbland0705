@@ -3,7 +3,9 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
   var _params, HB_BRANCH='bs', _rp='', _adminOff=false, _defaultBenefitsHTML=null, _hasBParam=false, _forcePick=false;
   try{ _params=new URLSearchParams(location.search); HB_BRANCH=_params.get('b')||'bs'; _rp=(_params.get('roulette')||'').toLowerCase(); _hasBParam=_params.has('b'); _forcePick=(_params.get('pick')==='1'); }catch(e){}
   /* 룰렛 ON/OFF 는 서버(branch_settings)에서 읽는다. 응답 전/실패 시엔
-     기존 동작대로 노출한다 — 광고 유입자가 빈손으로 나가지 않도록. */
+     branches.js 의 HB_NO_ROULETTE 로 판정한다 — 예전엔 무조건 노출했지만
+     정액 지점(진주·대구·마산)이 생기면서 그 기본값이 "없는 룰렛을 약속하는"
+     쪽이 돼 버렸다. 확인이 안 되면 덜 약속하는 쪽으로 넘어져야 한다. */
   window.__hbSettings = null;
   window.__hbSettingsP = (window.HBDB && HBDB.getSettings)
     ? HBDB.getSettings().then(function(m){ window.__hbSettings = m; return m; })
@@ -247,6 +249,16 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
     }
     if(parts.length>0)raf=requestAnimationFrame(loop); else{raf=null;ctx.clearRect(0,0,cw,ch);}
   }
+  /* 룰렛을 띄우면 안 되는 지점인가.
+     서버 설정을 읽었으면 그 값이 우선(관리페이지에서 실시간 전환 가능),
+     못 읽었으면 HB_NO_ROULETTE 정적 목록으로 판정한다. */
+  function _rouletteOffHere(){
+    if(_rp==='on') return false;                     /* ?roulette=on — 점검용 강제 노출 */
+    var m=window.__hbSettings;
+    if(m && m.roulette && typeof m.roulette[HB_BRANCH]==='boolean')
+      return m.roulette[HB_BRANCH]===false;
+    return (window.HB_NO_ROULETTE||[]).indexOf(HB_BRANCH)!==-1;
+  }
   function initRoulette(){
     var _q=(location.search+' '+location.hash).toLowerCase();
     if(_q.indexOf('resetroulette')!==-1){try{localStorage.removeItem(STORE_KEY);}catch(e){}}
@@ -255,11 +267,11 @@ window.HB_ROULETTE_ENABLED = (window.HB_ROULETTE_ENABLED !== false);
     setTimeout(function(){
       var opened=false;
       function go(){ if(opened) return; opened=true;
-        var m=window.__hbSettings;
-        if(m && m.roulette && m.roulette[HB_BRANCH]===false){ openEventFormDirect(); return; }   /* 관리자가 끈 지점 → 선착순 모드 */
+        if(_rouletteOffHere()){ openEventFormDirect(); return; }   /* 룰렛 없는 지점 → 선착순 모드 */
         openRoulette(); }
-      var t=setTimeout(go, 1500);               /* 응답이 늦으면 기본 노출 */
-      (window.__hbSettingsP||Promise.resolve()).then(function(){ clearTimeout(t); go(); });
+      var t=setTimeout(go, 1500);               /* 응답이 늦으면 정적 기본값으로 */
+      function _done(){ clearTimeout(t); go(); }
+      (window.__hbSettingsP||Promise.resolve()).then(_done, _done);   /* 실패해도 같은 경로 */
     }, OPEN_DELAY);
   }
   function _escH(s){ return String(s==null?'':s).replace(/[<>&]/g,function(c){return {'<':'&lt;','>':'&gt;','&':'&amp;'}[c];}); }
